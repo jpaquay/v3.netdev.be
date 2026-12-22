@@ -1,2 +1,27 @@
 <!-- NetDev Unified Analytics & Consent Mode v2 (G-4XW5WFHVZT / G-VMWPB248HQ) -->
 <script src="/nd-analytics.js" defer></script>
+<!-- Live Mermaid v11 diagram rendering (strict security level) -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  const renderMermaidBlocks = async () => {
+    const codeBlocks = document.querySelectorAll('pre > code.language-mermaid');
+    if (!codeBlocks.length) return;
+    for (const code of codeBlocks) {
+      const pre = code.parentElement;
+      if (!pre) continue;
+      const container = document.createElement('div');
+      container.className = 'mermaid';
+      container.textContent = code.textContent || '';
+      pre.replaceWith(container);
+    }
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+    await mermaid.run({ querySelector: '.mermaid' });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaidBlocks, { once: true });
+  } else {
+    renderMermaidBlocks();
+  }
+</script>

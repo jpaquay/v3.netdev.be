@@ -19,6 +19,7 @@ Aether is an EU-sovereign, cloud-native Internal Developer Platform (IDP) and au
 ## 🗺️ Quick Navigation
 
 - 🏗️ **[Architecture Topology](#architecture-topology)** ← *End-to-end 4-layer cognitive substrate diagram (Mermaid)*
+- 🧭 **[Three-Plane Architecture Blueprints](#three-plane-architecture)** ← *Macro, Control Plane & Data Plane visual plates + 3-Plane Coordination Studio*
 - 🌐 **[Hub-and-Spoke MCP Gateway (`mcp.netdev.be`)](#hub-and-spoke-mcp-gateway)** ← *Contract `v1.0.0`, 5 tools, 3 targets, stateless OAuth 2.0 scope broker*
 - 🌱 **[Scion Execution Fabric & FarmTable Work Spine](#scion-and-farmtable)** ← *PostgreSQL-backed hub, EU GCS, Cloud Logging & DAG orchestration*
 - 🎛️ **[Aether Visual Cockpit (Wave 6) & 2026 Model Fabric](#aether-visual-cockpit-and-model-fabric)** ← *Services/SBOM, Multi-Cloud, `Cmd+K`, SSE duplex & zero-token routing*
@@ -95,6 +96,36 @@ flowchart TD
     class FT,SCION,SANDBOX soft;
     class PULL,EDGE,SUPPLY,MESH,GCP steel;
 ```
+
+---
+
+<a id="three-plane-architecture"></a>
+## 🧭 Three-Plane Architecture Blueprints
+
+Visualized in three complementary public-safe blueprints spanning our Hybrid Edge K3s cluster, EU-sovereign cloud production (`europe-west1` / `europe-west4`), and isolated non-PII cloud burst sandboxes:
+
+### 01 — Macro Architecture
+Four-layer view across the Hybrid Edge K3s cluster, EU-sovereign cloud production, and the isolated cloud burst plane joined over an outbound-only WireGuard / DERP TLS 1.3 bridge (`:443`).
+
+![01 — Macro Architecture](./assets/img/01-macro-view.jpg)
+
+### 02 — Control Plane
+Chat and IDE coordinators authenticating via OAuth 2.0 + PKCE `S256` into `mcp.netdev.be`, policy-routing work into Scion Hub + PostgreSQL and the FarmTable DAG, with PR-gated GitOps and root-everywhere blast-radius guardrails.
+
+![02 — Control Plane](./assets/img/02-control-plane.jpg)
+
+### 03 — Data Plane
+Signed immutable `@sha256` agent image built with Tekton/Kaniko & Cloud Build (`Trivy 0.77.0` `HIGH=0` + SLSA-3), running across dual execution lanes: cloud-first gVisor `agent-sandbox` pods (non-PII default) and outbound-only local-pinned edge pull-workers.
+
+![03 — Data Plane](./assets/img/03-data-plane.jpg)
+
+### 3-Plane Coordination Studio (Aether Visual Cockpit)
+
+| Coordination Plane | Scope | Guardrail & Behavior |
+| :--- | :--- | :--- |
+| **Plane 1 · MCP Health** | Fleet, remote agent, and edge worker MCP endpoints | Live readiness probing with honest `fallback` source tagging when degraded |
+| **Plane 2 · Agent Sessions** | Paired operator workstation ↔ control-plane agent sessions | One-click session handoff, streaming SSE duplex turns & instant barge-in interrupt |
+| **Plane 3 · Git Parity & Approval Gate** | Multi-repo branch parity, config relays & human gates | Dry-run preview first; mutating relays & risk actions block on explicit approve/deny |
 
 ---
 
