@@ -7,41 +7,6 @@
 {% seo %}
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
     <style>
-      .v3-topbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.65rem 1rem;
-        padding: 0.75rem 1rem;
-        margin: 0 0 1.25rem;
-        border: 1px solid #d0d7de;
-        border-radius: 8px;
-        background: #f6f8fa;
-        font-size: 0.875rem;
-      }
-      .v3-topbar-left {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.45rem 0.75rem;
-      }
-      .v3-brand {
-        font-weight: 700;
-        font-size: 1rem;
-        color: #0969da;
-        text-decoration: none;
-      }
-      .v3-brand:hover { text-decoration: underline; }
-      .v3-intro { color: #57606a; }
-      .v3-topbar-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.85rem;
-        font-weight: 600;
-      }
-      .v3-topbar-nav a { color: #0969da; text-decoration: none; }
-      .v3-topbar-nav a:hover { text-decoration: underline; }
       .markdown-body img[src*="aether_visual_overview"] {
         width: 100%;
         aspect-ratio: 16 / 9;
@@ -68,18 +33,6 @@
   </head>
   <body>
     <div class="container-lg px-3 my-4 markdown-body">
-      <header class="v3-topbar" aria-label="Site orientation">
-        <div class="v3-topbar-left">
-          <a class="v3-brand" href="https://v3.netdev.be/">v3.netdev.be</a>
-          <span class="v3-intro">EU-sovereign agentic IDP &amp; MCP gateway reference blueprint — part of Jerome CG Paquay&rsquo;s /net/dev estate.</span>
-        </div>
-        <nav class="v3-topbar-nav" aria-label="Estate links">
-          <a href="https://web3.netdev.be/garage/">← /net/dev Garage</a>
-          <a href="https://web3.netdev.be/">Canonical Blog</a>
-          <a href="https://beyond.netdev.be/">SLSA L3 Shield</a>
-        </nav>
-      </header>
-
       <main id="content">
         {{ content }}
       </main>

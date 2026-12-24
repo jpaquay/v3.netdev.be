@@ -1,7 +1,6 @@
 # 🌌 Aether Agentic Engineering Platform
 
-**The Distributed Cognitive Substrate for Autonomous Cloud & Edge Engineering.**  
-*Crafted by Jerome CG Paquay (`@jpaquay`) & the Web3 Agentic Team at NetDev — Schaerbeek, Brussels (`europe-west1`).* · [← /net/dev Garage](https://web3.netdev.be/garage/) · [Canonical Blog](https://web3.netdev.be/) · [SLSA Build Level 3 Shield](https://beyond.netdev.be/)
+**The Distributed Cognitive Substrate for Autonomous Cloud & Edge Engineering.**
 
 [![EU Sovereign](https://img.shields.io/badge/EU%20Sovereign-europe--west1%20%2F%20europe--west4-4285F4?logo=googlecloud)](https://v3.netdev.be)
 [![MCP Gateway](https://img.shields.io/badge/MCP%20Gateway-mcp.netdev.be%20%C2%B7%20v1.0.0-FFF205?labelColor=1E293B)](https://mcp.netdev.be/.well-known/oauth-protected-resource)
