@@ -1,7 +1,7 @@
 # 🌌 Aether Agentic Engineering Platform
 
 **The Distributed Cognitive Substrate for Autonomous Cloud & Edge Engineering.**  
-*Crafted by the Web3 Agentic Team at NetDev — Schaerbeek, Brussels (`europe-west1`).*
+*Crafted by Jerome CG Paquay (`@jpaquay`) & the Web3 Agentic Team at NetDev — Schaerbeek, Brussels (`europe-west1`).* · [← /net/dev Garage](https://web3.netdev.be/garage/) · [Canonical Blog](https://web3.netdev.be/) · [SLSA Build Level 3 Shield](https://beyond.netdev.be/)
 
 [![EU Sovereign](https://img.shields.io/badge/EU%20Sovereign-europe--west1%20%2F%20europe--west4-4285F4?logo=googlecloud)](https://v3.netdev.be)
 [![MCP Gateway](https://img.shields.io/badge/MCP%20Gateway-mcp.netdev.be%20%C2%B7%20v1.0.0-FFF205?labelColor=1E293B)](https://mcp.netdev.be/.well-known/oauth-protected-resource)
@@ -25,7 +25,7 @@ Aether is an EU-sovereign, cloud-native Internal Developer Platform (IDP) and au
 - 🎛️ **[Aether Visual Cockpit (Wave 6) & 2026 Model Fabric](#aether-visual-cockpit-and-model-fabric)** ← *Services/SBOM, Multi-Cloud, `Cmd+K`, SSE duplex & zero-token routing*
 - 📊 **[Core Feature Matrix](#core-feature-matrix)** ← *SLAs, security posture & runtime capabilities*
 - 🔐 **[Zero-Trust Mesh & Auto-DB](#zero-trust-mesh-and-auto-db)** ← *WireGuard `Noise_IKpsk2`, DERP TLS 1.3, SPIFFE mTLS & single-writer WAL*
-- 🚀 **[Supply Chain & Delivery Discipline](#supply-chain-and-delivery)** ← *GitOps + Tekton/Kaniko, Trivy `0.77.0` USB cache & SLSA-3*
+- 🚀 **[Supply Chain & Delivery Discipline](#supply-chain-and-delivery)** ← *GitOps + Tekton/Kaniko, Trivy `0.77.0` USB cache & SLSA Build Level 3*
 - 🛡️ **[Security Policy](./SECURITY.md)** · 📄 **[License](./LICENSE.md)**
 
 ---
@@ -115,7 +115,7 @@ Chat and IDE coordinators authenticating via OAuth 2.0 + PKCE `S256` into `mcp.n
 ![02 — Control Plane](./assets/img/02-control-plane.jpg)
 
 ### 03 — Data Plane
-Signed immutable `@sha256` agent image built with Tekton/Kaniko & Cloud Build (`Trivy 0.77.0` `HIGH=0` + SLSA-3), running across dual execution lanes: cloud-first gVisor `agent-sandbox` pods (non-PII default) and outbound-only local-pinned edge pull-workers.
+Signed immutable `@sha256` agent image built with Tekton/Kaniko & Cloud Build (`Trivy 0.77.0` `HIGH=0` + SLSA Build Level 3), running across dual execution lanes: cloud-first gVisor `agent-sandbox` pods (non-PII default) and outbound-only local-pinned edge pull-workers.
 
 ![03 — Data Plane](./assets/img/03-data-plane.jpg)
 
@@ -209,7 +209,7 @@ Wave 6 elevated the React 19 visual cockpit into a streamlined, hardened operati
 | **Scion & FarmTable Spine** | PostgreSQL · EU GCS · Cloud Logging · DAG | Durable single-source-of-truth work spine & least-privilege SA minting |
 | **Aether Visual Cockpit** | React 19 · TypeScript · `Cmd+K` · SSE | Wave 6 · 51/51 suites (404/404 tests) · separated Services/SBOM & Multi-Cloud |
 | **2026 Model Routing** | Decision 2 · Live 1 · Helium · Neon | `0`-token triage routing · full-duplex barge-in · zero legacy `2.x` dependencies |
-| **Supply Chain & CVE Hygiene** | ArgoCD · Tekton · Kaniko · Trivy `0.77.0` | Digest-pinned scanners · daily persistent USB DB cache · `HIGH=0` / `CRITICAL=0` · SLSA-3 |
+| **Supply Chain & CVE Hygiene** | ArgoCD · Tekton · Kaniko · Trivy `0.77.0` | Digest-pinned scanners · daily persistent USB DB cache · `HIGH=0` / `CRITICAL=0` · SLSA Build Level 3 |
 | **Zero-Trust Overlay Mesh** | WireGuard `Noise_IKpsk2` · DERP · SPIFFE | Cryptokey routing · zero-knowledge TLS 1.3 relays · Layer-7 X.509 mTLS |
 | **Auto-DB & Live Migration** | Single-Writer WAL · MagicDNS · CRIU | Split-brain-free write forwarding · `<1ms` local reads · **28.4ms** state teleport |
 | **EU Sovereign Cloud HA** | Google Cloud (`europe-west1` / `europe-west4`) | Primary Belgium / DR Netherlands · Direct VPC Egress · strict CAA (`issuewild ";"`) |
@@ -240,7 +240,7 @@ Aether unifies on-premises ARM64/x86_64 edge K3s hardware with EU-sovereign Goog
 
 Container builds run exclusively through declarative, GitOps-tracked **Tekton + Kaniko** pipelines (and SLSA-hardened EU Cloud Build pipelines for serverless edge gateways) — no ad-hoc workstation container builds:
 
-`Git Push` → `ArgoCD Sync` → `Tekton + Kaniko Build` → `Trivy 0.77.0 Scan (Persistent USB DB Cache, HIGH=0 / CRITICAL=0)` → `Immutable @sha256 Digest + SLSA-3 Attestation` → `Rolling Update`
+`Git Push` → `ArgoCD Sync` → `Tekton + Kaniko Build` → `Trivy 0.77.0 Scan (Persistent USB DB Cache, HIGH=0 / CRITICAL=0)` → `Immutable @sha256 Digest + SLSA Build Level 3 Attestation` → `Rolling Update` *(conceptual SLSA L4 autonomous supply-chain sandbox lives in [/net/dev Garage](https://web3.netdev.be/garage/#simulators))*
 
 - **Pinned Scanners & Fresh Advisories**: All Tekton and Cloud Build Trivy scanners are pinned to the immutable **`0.77.0` digest** backed by a persistent USB DB cache refreshed automatically by a daily `trivy-db-refresh` `CronJob`.
 - **Zero-Wildcard DNS & EU Residency**: Public domains enforce strict CAA (`issuewild ";"`, authorized issuers only), EU-only data residency (`europe-west1` / `europe-west4`), and Secret Manager–only credential injection.
