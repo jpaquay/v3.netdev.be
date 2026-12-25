@@ -1,28 +1,9 @@
-<!-- NetDev Unified Analytics & Consent Mode v2 (G-4XW5WFHVZT / G-VMWPB248HQ) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="/assets/css/estate-tokens.css">
+<link rel="stylesheet" href="/assets/css/v3-site.css">
+<script src="/assets/js/v3-theme-init.js"></script>
+<!-- NetDev Unified Analytics & Consent Mode v2 (G-YQNYQKCE0D) -->
 <script src="/nd-analytics.js" defer></script>
+<script type="module" src="/assets/js/v3-app.js"></script>
 <link rel="preload" as="image" href="/assets/img/aether_visual_overview.webp" fetchpriority="high">
-<!-- Live Mermaid v11 diagram rendering (strict security level) -->
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
-  const renderMermaidBlocks = async () => {
-    const codeBlocks = document.querySelectorAll('pre > code.language-mermaid');
-    if (!codeBlocks.length) return;
-    for (const code of codeBlocks) {
-      const pre = code.parentElement;
-      if (!pre) continue;
-      const container = document.createElement('div');
-      container.className = 'mermaid';
-      container.textContent = code.textContent || '';
-      pre.replaceWith(container);
-    }
-    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
-    await mermaid.run({ querySelector: '.mermaid' });
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderMermaidBlocks, { once: true });
-  } else {
-    renderMermaidBlocks();
-  }
-</script>

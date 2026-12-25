@@ -1,62 +1,76 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-theme="light" data-reduce-motion="false">
   <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
-    <style>
-      .markdown-body img[src*="aether_visual_overview"] {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-        display: block;
-      }
-      .v3-anchor {
-        margin-left: 0.38rem;
-        color: #6e7781;
-        font-weight: 400;
-        text-decoration: none;
-        opacity: 0.45;
-      }
-      h2:hover .v3-anchor,
-      h3:hover .v3-anchor,
-      .v3-anchor:focus-visible {
-        opacity: 1;
-        color: #0969da;
-      }
-    </style>
     {% include head-custom.html %}
   </head>
   <body>
-    <div class="container-lg px-3 my-4 markdown-body">
-      <main id="content">
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <header class="v3-header">
+      <div class="v3-header-inner">
+        <div class="v3-brand-group">
+          <a class="v3-brand-link" href="/">Aether Platform</a>
+          <span class="v3-here-badge" aria-label="Current location">You are here: v3.netdev.be · Aether Docs</span>
+        </div>
+
+        <nav class="v3-nav" aria-label="Core Netdev estate">
+          <a class="v3-nav-link" href="https://netdev.be/">Home</a>
+          <a class="v3-nav-link" href="https://web3.netdev.be/blog/">Blog</a>
+          <a class="v3-nav-link" href="https://web3.netdev.be/garage/">Garage</a>
+          <a class="v3-nav-link" href="https://v3.netdev.be/" aria-current="page">Aether</a>
+          <a class="v3-nav-link" href="https://web3.netdev.be/about/">About</a>
+          <a class="v3-nav-link" href="https://web3.netdev.be/about/#connect">Connect &amp; Socials</a>
+        </nav>
+
+        <div class="v3-controls">
+          <button
+            type="button"
+            class="v3-ctrl-btn"
+            id="v3-theme-toggle"
+            aria-label="Switch color theme"
+          >☀ Light</button>
+          <button
+            type="button"
+            class="v3-ctrl-btn"
+            data-reduce-motion-toggle
+            aria-pressed="false"
+          >Reduce Motion</button>
+          <span class="sr-only" aria-live="polite" id="theme-announcer"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="v3-shell">
+      <aside class="v3-toc-sidebar" aria-label="Table of contents">
+        <h2 class="v3-toc-heading">On This Page</h2>
+        <ul class="v3-toc-list" id="v3-toc-desktop-list"></ul>
+      </aside>
+
+      <main id="content" class="markdown-body">
+        <details class="v3-toc-mobile" id="v3-toc-mobile">
+          <summary>Table of Contents</summary>
+          <ul class="v3-toc-list" id="v3-toc-mobile-list"></ul>
+        </details>
         {{ content }}
       </main>
+    </div>
 
-      <footer class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+    <footer class="v3-footer">
+      <div>
         This site is open source.
         <a href="{{ site.github.repository_url }}/edit/{{ site.github.source.branch }}/README.md">Improve this page</a>.
-      </footer>
-    </div>
-    <script>
-      (function () {
-        var headings = document.querySelectorAll('#content h2[id], #content h3[id]');
-        for (var i = 0; i < headings.length; i++) {
-          var h = headings[i];
-          var labelText = (h.textContent || '').trim();
-          if (!labelText) continue;
-          var a = document.createElement('a');
-          a.className = 'v3-anchor';
-          a.href = '#' + h.id;
-          a.setAttribute('aria-label', 'Section link: ' + labelText);
-          a.textContent = '#';
-          h.appendChild(a);
-        }
-      })();
-    </script>
+      </div>
+      <div class="v3-footer-links">
+        <a href="https://web3.netdev.be/about/#connect">Connect &amp; Socials</a>
+        <a href="https://github.com/jpaquay/v3.netdev.be">GitHub</a>
+        <a href="/.well-known/security.txt">security.txt</a>
+        <button type="button" class="v3-consent-btn" data-nd-consent>Cookies</button>
+      </div>
+    </footer>
   </body>
 </html>
