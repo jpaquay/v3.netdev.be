@@ -9,7 +9,7 @@
 [![Supply Chain](https://img.shields.io/badge/Supply%20Chain-Tekton%20%C2%B7%20Kaniko%20%C2%B7%20Trivy%200.77.0%20HIGH%3D0-16A34A)](#supply-chain-and-delivery)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](./LICENSE.md)
 
-![Aether Platform Visual Overview](./assets/img/aether_visual_overview.webp)
+<img src="./assets/img/aether_visual_overview.webp" alt="Aether Platform Visual Overview" width="1376" height="768" loading="eager" fetchpriority="high" decoding="sync" class="v3-hero-diagram">
 
 Aether is an EU-sovereign, cloud-native Internal Developer Platform (IDP) and autonomous agent runtime built where Brussels craft meets hyperscale engineering. From chat and IDE coordinators through our **Cloud Run Streamable HTTP MCP Gateway (`mcp.netdev.be`)** and **Stateless OAuth 2.0 Scope Broker**, into the **Scion execution fabric**, **FarmTable DAG work spine**, **Wave 6 Aether Visual Cockpit**, and **hybrid ARM64/x86_64 edge K3s**, every step is declarative, attested, observable, and fail-closed by default.
 
@@ -103,20 +103,27 @@ flowchart TD
 
 Visualized in three complementary public-safe blueprints spanning our Hybrid Edge K3s cluster, EU-sovereign cloud production (`europe-west1` / `europe-west4`), and isolated non-PII cloud burst sandboxes:
 
+<details class="v3-section-disclosure">
+<summary>Expand Three-Plane Visual Blueprints (01 Macro · 02 Control Plane · 03 Data Plane)</summary>
+<div class="v3-section-disclosure-body" markdown="1">
+
 ### 01 — Macro Architecture
 Four-layer view across the Hybrid Edge K3s cluster, EU-sovereign cloud production, and the isolated cloud burst plane joined over an outbound-only WireGuard / DERP TLS 1.3 bridge (`:443`).
 
-![01 — Macro Architecture](./assets/img/01-macro-view.jpg)
+<img src="./assets/img/01-macro-view.jpg" alt="01 — Macro Architecture" width="1344" height="756" loading="lazy" decoding="async" class="v3-plate-img">
 
 ### 02 — Control Plane
 Chat and IDE coordinators authenticating via OAuth 2.0 + PKCE `S256` into `mcp.netdev.be`, policy-routing work into Scion Hub + PostgreSQL and the FarmTable DAG, with PR-gated GitOps and root-everywhere blast-radius guardrails.
 
-![02 — Control Plane](./assets/img/02-control-plane.jpg)
+<img src="./assets/img/02-control-plane.jpg" alt="02 — Control Plane" width="1344" height="756" loading="lazy" decoding="async" class="v3-plate-img">
 
 ### 03 — Data Plane
 Signed immutable `@sha256` agent image built with Tekton/Kaniko & Cloud Build (`Trivy 0.77.0` `HIGH=0` + SLSA Build Level 3), running across dual execution lanes: cloud-first gVisor `agent-sandbox` pods (non-PII default) and outbound-only local-pinned edge pull-workers.
 
-![03 — Data Plane](./assets/img/03-data-plane.jpg)
+<img src="./assets/img/03-data-plane.jpg" alt="03 — Data Plane" width="1344" height="756" loading="lazy" decoding="async" class="v3-plate-img">
+
+</div>
+</details>
 
 ### 3-Plane Coordination Studio (Aether Visual Cockpit)
 
@@ -132,6 +139,10 @@ Signed immutable `@sha256` agent image built with Tekton/Kaniko & Cloud Build (`
 ## 🌐 Hub-and-Spoke Cloud Run MCP Gateway (`mcp.netdev.be`)
 
 Single, OAuth 2.0–protected **Streamable HTTP MCP** gateway deployed in EU-sovereign Google Cloud Run (`europe-west1`, Gen2, scale-to-zero `min=0` / `max=5`, Direct VPC Egress, zero public `allUsers` IAM bindings, strict CAA `issuewild ";"`). It bridges chat coordinators (Gemini Custom Connectors, Antigravity CLI, and ADK agents) to **exactly 3 execution targets** without exposing raw `kubeconfig`, shell exec, or cluster-write primitives.
+
+<details class="v3-section-disclosure">
+<summary>Expand MCP Gateway Contract v1.0.0 (Targets, 5 Tools &amp; OAuth 2.0 Scope Broker)</summary>
+<div class="v3-section-disclosure-body" markdown="1">
 
 ### Execution Targets (Contract `v1.0.0`)
 
@@ -163,6 +174,9 @@ Standard Google OAuth issues identity scopes (`openid email profile`), not custo
 - **Flow**: `GET /oauth/authorize` validates the exact allowlisted redirect URI and forwards standard `openid email profile` scopes to Google OAuth → `GET /oauth/callback` verifies the Google token, email verification, and operator allowlist → `POST /oauth/token` validates **PKCE `S256`** and mints short-lived, **HMAC-SHA256–signed opaque envelopes** (`access_token` 1h, `refresh_token` 7d) carrying scoped `mcp:read`, `mcp:enqueue`, and `mcp:approve` permissions.
 - **Scale-to-zero resilience**: No upstream Google tokens ever leave the server, no auth session database is required, and `OAUTH_ENFORCE_TOOL_SCOPES=true` remains enforced across every Cloud Run instance identically.
 
+</div>
+</details>
+
 ---
 
 <a id="scion-and-farmtable"></a>
@@ -179,9 +193,13 @@ Standard Google OAuth issues identity scopes (`openid email profile`), not custo
 <a id="aether-visual-cockpit-and-model-fabric"></a>
 ## 🎛️ Aether Visual Cockpit (Wave 6) & 2026 Model Fabric
 
-![Aether Swarm Cockpit](./assets/img/aether_swarm_cockpit.webp)
+<img src="./assets/img/aether_swarm_cockpit.webp" alt="Aether Swarm Cockpit" width="1376" height="768" loading="lazy" decoding="async" class="v3-plate-img">
 
 Wave 6 elevated the React 19 visual cockpit into a streamlined, hardened operations console:
+
+<details class="v3-section-disclosure">
+<summary>Expand Cockpit Capabilities &amp; 2026 Multi-Model Routing Matrix</summary>
+<div class="v3-section-disclosure-body" markdown="1">
 
 - **Focused Views & Universal `Cmd+K`**: Separated **Active Services** and live **SBOM / Supply Chain** audit views, generalized **Multi-Cloud Projects** visibility, Unified Operations Glass, CyberOps telemetry, and a universal `Cmd+K` command palette across routes and actions.
 - **Hardened BFF & Authentic Telemetry**: Proxy path-traversal and CSRF protections, a shared **SSE broadcaster** across operator tabs, authentic Prometheus `/metrics`, strict operator authorization gates, and explicit `fallback` source tagging whenever live upstream metrics are unavailable.
@@ -195,6 +213,9 @@ Wave 6 elevated the React 19 visual cockpit into a streamlined, hardened operati
 | **SSE Duplex Live** | `gemini-live-1` (`gemini-live-duplex-1`) | Real-time bidirectional SSE dialogue & optional voice with instant **barge-in interrupt** |
 | **Fast Default** | `gemini-4-helium` | Daily SRE chat, triage, and token-lean delegated workers |
 | **Deep Reasoning** | `gemini-4-neon` | Architecture synthesis, multi-repo planning, security gates, and deep RCA |
+
+</div>
+</details>
 
 ---
 
@@ -218,9 +239,13 @@ Wave 6 elevated the React 19 visual cockpit into a streamlined, hardened operati
 <a id="zero-trust-mesh-and-auto-db"></a>
 ## 🔐 Zero-Trust Mesh (`Noise_IKpsk2`) & Auto-DB Architecture
 
-![Aether Cognitive Substrate](./assets/img/aether_cognitive_substrate.webp)
+<img src="./assets/img/aether_cognitive_substrate.webp" alt="Aether Cognitive Substrate" width="1376" height="768" loading="lazy" decoding="async" class="v3-plate-img">
 
 Aether unifies on-premises ARM64/x86_64 edge K3s hardware with EU-sovereign Google Cloud through a hardened zero-trust overlay and single-writer persistence architecture:
+
+<details class="v3-section-disclosure">
+<summary>Expand WireGuard Noise_IKpsk2, SPIFFE mTLS &amp; Auto-DB WAL Details</summary>
+<div class="v3-section-disclosure-body" markdown="1">
 
 ### 1. WireGuard Cryptographic Protocol (`Noise_IKpsk2` & Cryptokey Routing)
 - **Handshake & Primitives**: Formal `Noise_IKpsk2` framework combining **Curve25519** ECDH key agreement, **ChaCha20-Poly1305** AEAD encryption, **BLAKE2s** hashing, and **SipHash24** hashtable indexing.
@@ -231,6 +256,9 @@ Aether unifies on-premises ARM64/x86_64 edge K3s hardware with EU-sovereign Goog
 ### 2. Auto-DB: Single-Writer WAL & Split-Brain Prevention
 - **Authoritative Single-Writer Master**: Eliminates fragile multi-master WAN consensus by anchoring authoritative Write-Ahead Log (WAL) mutations on the edge control plane node backed by NVMe cache and redundant NAS archives.
 - **MagicDNS Write Forwarding & CDC Read Hydration**: Burst cloud runtimes automatically discover the active writer over Tailscale MagicDNS and forward mutations over the encrypted tunnel, while edge workers and read caches hydrate asynchronously via CDC streams and **CRIU** memory page deltas (`28.4ms` live state teleport, zero split-brain surface).
+
+</div>
+</details>
 
 ---
 

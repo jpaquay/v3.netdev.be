@@ -2,11 +2,12 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-page, #faf6ee);
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--ink-1);
+  background-color: var(--bg-page, #faf6ee);
+  color: var(--ink-1, #111827);
   font-family: var(--font-sans);
   margin: 0;
   line-height: 1.65;
@@ -307,13 +308,55 @@ body {
   background-color: var(--border-hairline);
 }
 
-.markdown-body img[src*="aether_visual_overview"] {
+.markdown-body img[src*="aether_visual_overview"],
+.v3-hero-diagram {
   width: 100%;
+  height: auto;
+  aspect-ratio: 1376 / 768;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline, rgba(30, 41, 59, 0.22));
+  background: linear-gradient(135deg, var(--bg-subtle, #f2ece0) 0%, var(--bg-surface, #fffdf9) 100%);
+  display: block;
+}
+
+.v3-plate-img {
+  width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 1px solid var(--border-hairline, rgba(30, 41, 59, 0.22));
+  background: linear-gradient(135deg, var(--bg-subtle, #f2ece0) 0%, var(--bg-surface, #fffdf9) 100%);
   display: block;
+}
+
+/* Progressive Disclosure for Long Architecture Sections */
+.v3-section-disclosure {
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.v3-section-disclosure > summary {
+  padding: 0.72rem 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-1);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  user-select: none;
+  list-style-position: inside;
+}
+
+.v3-section-disclosure > summary:hover {
+  color: var(--accent);
+}
+
+.v3-section-disclosure-body {
+  padding: 1rem 1.15rem;
 }
 
 .v3-anchor {
@@ -352,6 +395,7 @@ h3:hover .v3-anchor,
 
 .v3-mermaid-body {
   padding: 1rem;
+  min-height: 200px;
   background: #fffdf9;
   overflow-x: auto;
 }

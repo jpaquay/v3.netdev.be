@@ -92,6 +92,23 @@ const getCleanHeadingText = (heading) => {
   return (clone.textContent || '').trim();
 };
 
+const revealDetailsForTarget = (id) => {
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  let node = target;
+  while (node && node.id !== 'content') {
+    if (node.tagName === 'DETAILS') {
+      node.open = true;
+    }
+    node = node.parentElement;
+  }
+  const next = target.nextElementSibling;
+  if (next && next.tagName === 'DETAILS') {
+    next.open = true;
+  }
+};
+
 const initTocAndAnchors = () => {
   const headings = Array.from(document.querySelectorAll('#content h2[id], #content h3[id]'));
   const desktopList = document.getElementById('v3-toc-desktop-list');
@@ -115,11 +132,12 @@ const initTocAndAnchors = () => {
       a.href = `#${item.id}`;
       a.textContent = item.text;
       a.dataset.tocTarget = item.id;
-      if (closeMobileOnClick && mobileToc) {
-        a.addEventListener('click', () => {
+      a.addEventListener('click', () => {
+        revealDetailsForTarget(item.id);
+        if (closeMobileOnClick && mobileToc) {
           mobileToc.open = false;
-        });
-      }
+        }
+      });
       li.appendChild(a);
       targetList.appendChild(li);
     }
@@ -127,6 +145,15 @@ const initTocAndAnchors = () => {
 
   buildList(desktopList, false);
   buildList(mobileList, true);
+
+  if (window.location.hash) {
+    revealDetailsForTarget(window.location.hash.slice(1));
+  }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash) {
+      revealDetailsForTarget(window.location.hash.slice(1));
+    }
+  });
 
   for (const item of items) {
     if (item.el.querySelector('.v3-anchor')) continue;
@@ -192,17 +219,17 @@ const initMermaidDisclosures = async () => {
   if (!codeBlocks.length) return;
 
   mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
-  const isDesktop = Boolean(window.matchMedia?.('(min-width: 768px)').matches);
   const immediateNodes = [];
 
-  for (const code of codeBlocks) {
+  for (let idx = 0; idx < codeBlocks.length; idx += 1) {
+    const code = codeBlocks[idx];
     const pre = code.parentElement;
     if (!pre) continue;
 
     const headingTitle = findNearestHeading(pre) || 'Architecture Diagram';
     const details = document.createElement('details');
     details.className = 'v3-mermaid-disclosure';
-    details.open = isDesktop;
+    details.open = idx === 0;
 
     const summary = document.createElement('summary');
     summary.className = 'v3-mermaid-summary';
